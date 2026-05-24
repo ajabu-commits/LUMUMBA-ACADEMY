@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lumumba Academy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0b1020;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      left:0;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#00d4ff;
+    }
+
+    .menu{
+      display:flex;
+      gap:25px;
+      align-items:center;
+    }
+
+    .menu a{
+      color:white;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    .menu a:hover{
+      color:#00d4ff;
+    }
+
+    .google-btn{
+      background:white;
+      color:#111;
+      padding:10px 18px;
+      border-radius:50px;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:120px 8%;
+      gap:40px;
+    }
+
+    .hero-text{
+      max-width:650px;
+    }
+
+    .hero-text h1{
+      font-size:60px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text span{
+      color:#00d4ff;
+    }
+
+    .hero-text p{
+      color:#cfcfcf;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:50px;
+      font-weight:600;
+    }
+
+    .primary{
+      background:#00d4ff;
+      color:#000;
+    }
+
+    .secondary{
+      border:1px solid #00d4ff;
+      color:#00d4ff;
+    }
+
+    .hero-card{
+      width:420px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:30px;
+      padding:30px;
+      backdrop-filter:blur(20px);
+    }
+
+    .hero-card h3{
+      margin-bottom:20px;
+      color:#00d4ff;
+    }
+
+    .hero-card ul{
+      list-style:none;
+    }
+
+    .hero-card ul li{
+      margin-bottom:15px;
+      color:#ddd;
+    }
+
+    .section{
+      padding:100px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:45px;
+      margin-bottom:10px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.04);
+      padding:35px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.4s;
+      cursor:pointer;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:#00d4ff;
+    }
+
+    .card i{
+      font-size:40px;
+      margin-bottom:20px;
+      color:#00d4ff;
+    }
+
+    .card p{
+      color:#cfcfcf;
+      line-height:1.7;
+    }
+
+    #content-box{
+      display:none;
+      max-width:900px;
+      margin:auto;
+      margin-top:50px;
+    }
+
+    .community{
+      background:linear-gradient(135deg,#00d4ff,#0066ff);
+      text-align:center;
+      border-radius:30px;
+      padding:70px 40px;
+      margin-top:50px;
+    }
+
+    .community h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    footer{
+      padding:50px 8%;
+      text-align:center;
+      margin-top:80px;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    .socials{
+      margin-top:25px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#11192e;
+      color:white;
+      font-size:22px;
+    }
+
+    .whatsapp{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:65px;
+      height:65px;
+      background:#25D366;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:32px;
+      color:white;
+      z-index:999;
+    }
+
+    @media(max-width:1000px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      .hero-card{
+        width:100%;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+    }
+
+  </style>
+  
+</head>
+
+<body>
+
+<nav>
+
+  <div class="logo">Lumumba Academy</div>
+
+  <div class="menu">
+    <a href="#">Accueil</a>
+    <a href="#courses">Cours</a>
+    <a href="#">IA</a>
+    <a href="#">Communauté</a>
+    <a href="#">Contact</a>
+
+    <a href="#" class="google-btn">
+      <i class="fab fa-google"></i>
+      Connexion Google
+    </a>
+
+  </div>
+
+</nav>
+
+<section class="hero">
+
+  <div class="hero-text">
+
+    <h1>
+      Apprenez à créer des
+      <span>sites web modernes</span>,
+      des applications mobiles et des outils IA.
+    </h1>
+
+    <p>
+      Bienvenue sur Lumumba Academy.
+      Apprenez la programmation,
+      l’intelligence artificielle,
+      la création d’applications,
+      et les technologies modernes.
+    </p>
+
+    <div class="buttons">
+      <a href="#courses" class="btn primary">Commencer</a>
+      <a href="#courses" class="btn secondary">Voir les cours</a>
+    </div>
+
+  </div>
+
+  <div class="hero-card">
+
+    <h3>Fonctionnalités modernes</h3>
+
+    <ul>
+      <li>✅ Connexion Google</li>
+      <li>✅ Création de compte</li>
+      <li>✅ Vidéos de cours</li>
+      <li>✅ Quiz interactifs</li>
+      <li>✅ Certificats</li>
+      <li>✅ Chatbot IA intégré</li>
+      <li>✅ Génération de code</li>
+      <li>✅ Notifications</li>
+      <li>✅ Traduction automatique</li>
+      <li>✅ Streaming IA</li>
+    </ul>
+
+  </div>
+
+</section>
+
+<section class="section" id="courses">
+
+  <div class="title">
+    <h2>Nos Formations</h2>
+    <p>Cliquez sur une formation pour voir les détails.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card" onclick="showContent('web')">
+      <i class="fas fa-laptop-code"></i>
+      <h3>Créer des Sites Web Modernes</h3>
+      <p>Cliquez pour voir les détails.</p>
+    </div>
+
+    <div class="card" onclick="showContent('mobile')">
+      <i class="fas fa-mobile-alt"></i>
+      <h3>Créer des Applications Mobiles</h3>
+      <p>Cliquez pour voir les détails.</p>
+    </div>
+
+    <div class="card" onclick="showContent('ai')">
+      <i class="fas fa-robot"></i>
+      <h3>Utiliser l’Intelligence Artificielle</h3>
+      <p>Cliquez pour voir les détails.</p>
+    </div>
+
+    <div class="card" onclick="showContent('programming')">
+      <i class="fas fa-code"></i>
+      <h3>Programmer Étape par Étape</h3>
+      <p>Cliquez pour voir les détails.</p>
+    </div>
+
+    <div class="card" onclick="showContent('hosting')">
+      <i class="fas fa-globe"></i>
+      <h3>Publier un Projet sur Internet</h3>
+      <p>Cliquez pour voir les détails.</p>
+    </div>
+
+    <div class="card" onclick="showContent('money')">
+      <i class="fas fa-money-bill-wave"></i>
+      <h3>Gagner de l’Argent avec la Technologie</h3>
+      <p>Cliquez pour voir les détails.</p>
+    </div>
+
+  </div>
+
+  <div id="content-box" class="card">
+    <h2 id="content-title"></h2>
+    <p id="content-text" style="margin-top:20px;line-height:1.9;color:#d8d8d8;"></p>
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="community">
+
+    <h2>Rejoignez notre communauté tech 🚀</h2>
+
+    <p>
+      Discutez avec des développeurs,
+      partagez vos projets,
+      apprenez ensemble et développez vos compétences.
+    </p>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <h2>Lumumba Academy © 2026</h2>
+
+  <p>
+    Construisons ensemble le futur technologique africain.
+  </p>
+
+  <div class="socials">
+
+    <a href="https://facebook.com" target="_blank">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+
+    <a href="https://wa.me/243000000000" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="#">
+      <i class="fab fa-youtube"></i>
+    </a>
+
+    <a href="#">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+  </div>
+
+</footer>
+
+<a href="https://wa.me/243000000000" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+
+const courses = {
+
+  web: {
+    title: "Créer des Sites Web Modernes",
+    text: "Apprenez HTML, CSS, JavaScript, React, Tailwind CSS, animations modernes et création de sites professionnels."
+  },
+
+  mobile: {
+    title: "Créer des Applications Mobiles",
+    text: "Apprenez React Native, Flutter, Firebase et création d’applications Android et iPhone."
+  },
+
+  ai: {
+    title: "Utiliser l’Intelligence Artificielle",
+    text: "Créez des chatbots IA, générateurs d’images IA et assistants intelligents modernes."
+  },
+
+  programming: {
+    title: "Programmer Étape par Étape",
+    text: "Apprenez la logique de programmation, JavaScript, Python et création de projets."
+  },
+
+  hosting: {
+    title: "Publier un Projet sur Internet",
+    text: "Apprenez GitHub, Vercel, Netlify et Render pour publier vos projets."
+  },
+
+  money: {
+    title: "Gagner de l’Argent avec la Technologie",
+    text: "Découvrez le freelance, la création d’applications et le business digital."
+  }
+
+};
+
+function showContent(courseKey) {
+
+  const box = document.getElementById('content-box');
+  const title = document.getElementById('content-title');
+  const text = document.getElementById('content-text');
+
+  title.innerText = courses[courseKey].title;
+  text.innerText = courses[courseKey].text;
+
+  box.style.display = 'block';
+
+  box.scrollIntoView({
+    behavior: 'smooth'
+  });
+
+}
+
+</script>
+
+</body>
+</html>
+```
+
